@@ -1,0 +1,564 @@
+/* =======================================================
+   GLOBAL & BASE STYLES (Shared by all pages)
+   ======================================================= */
+
+/* CSS Variables */
+:root {
+      --alice-blue: #dcedff;
+      --powder-blue: #94b0da;
+      --cool-gray: #8f91a2;
+      --davys-gray: #505a5b;
+      --outer-space: #343f3e;
+}
+
+/* reset-ish */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* body / layout */
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: whitesmoke;
+  color: #222;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* TOP BAR */
+.topbar {
+  width: 100%;
+  height: 70px;
+  background: #ffffff;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 0 1rem;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  transition: background 0.3s ease;
+}
+
+.topbar:hover {
+  background: #fff
+}
+
+.topbar-title {
+  font-size: 1.50rem;
+  font-weight: 700;
+  margin-left: 1.5rem;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.25);
+}
+
+/* HAMBURGER MENU */
+.hamburger {
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 30px;
+  width: 30px;
+  background: transparent;
+  border: none;
+  outline: none;
+}
+
+.hamburger .bar {
+  width: 24px;
+  height: 3px;
+  background-color: #000000;
+  border-radius: 2px;
+  margin: 4px 0;
+  transition: all 0.3s ease;
+}
+
+.hamburger:hover .bar {
+  background-color: #94b0da; /* change color on hover */
+  transform: scaleX(1.2);            /* slightly stretch horizontally */
+}
+
+.hamburger.active .bar:nth-child(1) {
+  transform: rotate(45deg) translate(6px, 6px);
+}
+.hamburger.active .bar:nth-child(2) {
+  opacity: 0;
+}
+.hamburger.active .bar:nth-child(3) {
+  transform: rotate(-45deg) translate(6px, -6px);
+}
+
+/* DROPDOWN PANEL - LEFT SIDE */
+.dropdown-panel {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 230px;
+  height: 100vh;
+  background: #CCDBDC; /* transparent white */
+  backdrop-filter: blur(8px); /* optional blur for frosted glass effect */
+  color: #fff; /* icon/text color, can adjust */
+  z-index: 15;
+  box-shadow: 2px 0 10px rgba(0,0,0,0.12);
+
+  /* hide off-screen initially */
+  transform: translateX(-100%);
+  transition: transform 0.3s ease-in-out, background 0.3s ease;
+}
+
+
+/* When active, slide into view */
+.dropdown-panel.active {
+  transform: translateX(0);
+}
+
+/* Panel content remains the same */
+.panel-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  justify-content: flex-start;
+  align-items: stretch;
+  padding: 1rem 0;
+  flex-wrap: nowrap;
+    margin-top: 70px;
+    margin-left: 10px;
+    font-size: 20px;
+}
+
+.panel-content a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  padding: 1rem 1.5rem;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease, transform 0.2s ease;
+  border-radius: 8px; /* subtle rounding for hover */
+  backdrop-filter: blur(0px); /* initial no blur */
+    width: 230px;
+    margin-left: 5px;
+    margin-bottom: 3px;
+    margin-top: 5px;
+    color: black;
+    width: 190px;
+}
+
+.panel-content a:hover {
+  background-color: rgba(255, 255, 255, 0.1); /* slightly brighter background */
+  box-shadow: 0 4px 12px rgba(111, 45, 189, 0.25); /* glow effect using grape palette */
+  transform: translateX(5px); /* slight shift for hover feedback */
+  backdrop-filter: blur(2px); /* adds subtle blur behind the link */
+    width: 190px;
+}
+
+.panel-content i {
+  color: #1976d2;
+    margin-bottom: 3px;
+}
+
+
+.panel-content a i {
+    margin-right: 8px; /* space between icon and text */
+    font-size: 1.25rem;   /* optional: adjust icon size */
+    vertical-align: middle; /* optional: align with text vertically */
+}
+
+
+/* =======================================================
+   MAIN PAGE (LIVE FEED) STYLES - 2x2 GRID
+   ======================================================= */
+
+/* Main container for the 2x2 grid layout */
+.main-grid-container {
+  display: grid;
+  /* First column is a fixed width for cameras, second column takes the rest */
+  grid-template-columns: 650px 1fr;
+  gap: 1.5rem; /* Space between all grid items */
+  width: 100%;
+  padding: 5rem 2rem 2rem; /* Close to top bar, with side/bottom padding */
+  box-sizing: border-box;
+  margin: 0; /* Aligns the entire block to the left */
+}
+
+/* --- Camera Card --- */
+.camera-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 1rem;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+    width: 100%;
+    width: 1000px;
+    height: 600px;
+    margin-left: 30px;
+    margin-top: 30px;
+}
+
+.camera-card h2 {
+  font-size: 1rem;
+  color: #000000;
+  margin-bottom: 0.75rem;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px; /* Adds space between the icon and text */
+}
+
+/* Style the icon inside the camera title */
+.camera-card h2 i {
+  font-size: 1.2rem; /* Make the icon slightly larger than the text */
+    color: #1976d2;
+}
+
+.camera-wrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background-color: #000;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 2px solid #e0e0e0;
+}
+
+.camera-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* --- Info Card (Logs & Alerts) --- */
+.info-card {
+  background: #ffffff; /* semi-transparent white */
+  backdrop-filter: blur(10px);           /* blur background behind */
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+    width: 100%;
+    width: 350px;
+    margin-left: 400px;
+    margin-top: 30px;
+    height: 600px;
+}
+
+.info-card:hover {
+  transform: translateY(-5px); /* slightly lift the card */
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.10);
+  border-color: black; /* subtle border color change */
+}
+
+.info-card h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #000000;
+  margin-bottom: 1rem;
+  border-bottom: 2px solid #E3F2FD;
+  padding-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.info-card i {
+    color: #1976d2;
+}
+
+.card-content {
+  font-size: 0.9rem;
+  color: #555;
+  flex-grow: 1;
+}
+
+.card-content p {
+  margin-bottom: 0.5rem;
+  line-height: 1.5;
+}
+
+.alert-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  line-height: 1.5;
+}
+
+.alert-badge {
+  flex-shrink: 0; /* Prevent the badge from shrinking */
+  display: inline-flex; /* Helps with alignment */
+  align-items: center;
+  justify-content: center;
+  width: 24px; /* Give the badge a fixed size */
+  height: 24px;
+}
+
+/* Style the icon inside the alert badge */
+.alert-badge i {
+  font-size: 1rem; /* Adjust icon size to fit the badge */
+}
+
+.card-link {
+  display: inline-block;
+  margin-top: 1rem;
+  color: #1976D2;
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+.card-link:hover {
+  color: #1565C0;
+  text-decoration: underline;
+}
+
+/* --- Responsive Design for Main Page --- */
+/* On smaller screens, stack the grid items into a single column */
+@media (max-width: 768px) {
+  .main-grid-container {
+    grid-template-columns: 1fr; /* Single column layout */
+    padding: 5rem 1rem 2rem;
+  }
+}
+
+
+/* =======================================================
+   DASHBOARD PAGE STYLES (Updated with Hover Effect)
+   ======================================================= */
+
+/* --- Top Bar Actions (for Dashboard) --- */
+.topbar-actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.icon-button {
+  background: none;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+  padding: 0.5rem;
+  border-radius: 5px;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.icon-button:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.ad-button {
+  background-color: #64B5F6;
+  font-weight: bold;
+  font-size: 0.8rem;
+  padding: 0.5rem 0.8rem;
+  border: none;
+  border-radius: 5px;
+}
+
+.ad-button:hover {
+  background-color: #90CAF9;
+}
+
+/* --- Dashboard Layout --- */
+.dashboard-container {
+  max-width: 1200px;
+  width: 100%;
+  padding: 7.5rem 1.25rem 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  margin: 0 auto; /* Center the dashboard content */
+}
+
+.kpi-cards-container,
+.charts-container {
+  display: flex;
+  gap: 1.5rem;
+  justify-content: space-between;
+}
+
+/* --- KPI & Chart Cards (Unified Styling) --- */
+.kpi-card, .chart-card {
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+  flex: 1; /* Each card takes equal space */
+  display: flex;
+  flex-direction: column;
+  /* --- ADD HOVER EFFECT --- */
+  transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+  cursor: pointer;
+}
+
+/* --- ADD HOVER STATE --- */
+.kpi-card:hover, .chart-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+}
+
+.kpi-card {
+  padding: 1.5rem 2rem;
+  justify-content: center;
+  align-items: flex-start;
+  min-width: 200px;
+}
+
+.chart-card {
+  padding: 1.5rem;
+  min-width: 300px;
+}
+
+/* --- KPI Card Content --- */
+.kpi-label {
+  font-size: 0.9rem;
+  color: #757575;
+  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.kpi-value {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #212121;
+  margin: 0.5rem 0;
+}
+
+.kpi-trend {
+  font-size: 0.9rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.trend-up { color: #4CAF50; }
+.trend-down { color: #F44336; }
+
+/* --- Chart Card Content --- */
+.chart-card h3 {
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  color: #1565C0;
+}
+
+.chart-wrapper {
+  flex-grow: 1;
+  position: relative;
+  min-height: 250px;
+}
+
+/* --- FIX: Allow card hover to trigger through Chart.js canvas --- */
+.chart-card canvas {
+  pointer-events: auto;
+}
+
+.traffic-chart-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  gap: 2rem;
+}
+
+.donut-chart-wrapper {
+  position: relative;
+  height: 200px;
+  width: 200px;
+}
+
+.chart-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.legend-color {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+/* --- Responsive Design for Dashboard --- */
+@media (max-width: 900px) {
+  .kpi-cards-container,
+  .charts-container {
+    flex-wrap: wrap;
+  }
+  .kpi-card,
+  .chart-card {
+    min-width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .dashboard-container {
+    padding: 6rem 1rem 2rem;
+  }
+  .traffic-chart-container {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  .donut-chart-wrapper {
+    height: 180px;
+    width: 180px;
+  }
+}
+
+/* --- Footer --- */
+.footer {
+  margin-top: 1.25rem;
+  color: #666;
+  font-size: 0.9rem;
+  padding: 0 2rem;
+}
+
+/* =======================================================
+   CUSTOM SCROLLBAR (WebKit)
+   ======================================================= */
+
+/* Scrollbar track (background) */
+::-webkit-scrollbar {
+  width: 10px; /* width of vertical scrollbar */
+  height: 10px; /* height of horizontal scrollbar */
+}
+
+/* Scrollbar track */
+::-webkit-scrollbar-track {
+  background: #fff; /* subtle light background matching main area */
+  border-radius: 8px;
+}
+
+/* Scrollbar thumb */
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--powder-blue), var(--cool-gray), var(--davys-gray));
+  border-radius: 8px;
+  border: 2px solid #e6f0fa; /* space around thumb for a soft look */
+  transition: background 0.3s ease;
+}
+
+/* Hover effect on scrollbar thumb */
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, var(--davys-gray), var(--cool-gray), var(--powder-blue));
+}
+
+/* Optional: scrollbar corner (for when both vertical & horizontal appear) */
+::-webkit-scrollbar-corner {
+  background: #e6f0fa;
+}

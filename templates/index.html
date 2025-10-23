@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Smart Campus Monitor</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="/static/styles.css" />
+    <script defer src="static/main.js"></script>
+</head>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const topbar = document.querySelector(".topbar");
+  const container = document.querySelector("main.container");
+  if (topbar && container) {
+    const updateMargin = () => {
+      const height = topbar.offsetHeight;
+      container.style.marginTop = `${height + 10}px`; // +10px for a small gap
+    };
+    updateMargin();
+    window.addEventListener("resize", updateMargin);
+  }
+});
+</script>
+
+<body>
+    <!-- Top Bar -->
+    <header class="topbar">
+        <button id="menu-toggle" class="hamburger" aria-label="Toggle menu" type="button">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </button>
+
+        <div class="topbar-title">Smart Campus Monitor</div>
+    </header>
+
+    <!-- Collapsible Panel -->
+        <div id="dropdown-panel" class="dropdown-panel" aria-hidden="true">
+    <div class="panel-content">
+        <a href="/"><i class="fas fa-video"></i> Live Feed</a>
+        <a href="/reports"><i class="fas fa-chart-line"></i> Dashboard</a>
+    </div>
+</div>
+
+
+    <!-- Main Content -->
+<main class="main-grid-container">
+    <!-- Row 1: Camera 1 and Logs Card -->
+    <div class="camera-card">
+        <h2><i class="fas fa-video"></i> Main Gate</h2>
+        <div class="camera-wrapper">
+            <img src="/video_feed/0">
+        </div>
+    </div>
+
+        <!-- Logs Card -->
+    <div class="info-card logs-card">
+        <h3><i class="fas fa-file-alt"></i> Recent Logs</h3>
+        <div class="card-content">
+            <!-- Logs will be dynamically inserted here by JavaScript -->
+            <p>Loading logs...</p>
+        </div>
+        <a href="/view/detections_log" target="_blank" class="card-link">View Full Log File →</a>
+    </div>
+    </div>
+
+    <!-- Row 2: Camera 2 and Alerts Card -->
+    <div class="camera-card">
+        <h2><i class="fas fa-video"></i> Back Entrance</h2>
+        <div class="camera-wrapper">
+            <img src="/video_feed/1">
+        </div>
+    </div>
+
+    <div class="info-card alerts-card">
+    <h3><i class="fas fa-bell"></i> Active Alerts</h3>
+    <!-- The JavaScript will only update what's inside this div -->
+    <div class="card-content">
+        <!-- Alert items will be dynamically inserted here by JavaScript -->
+        <p>Loading alerts...</p>
+    </div>
+    <!-- The link now points to the dedicated view route -->
+    <a href="/view/alerts_log" target="_blank" class="card-link">View Full Alert Log →</a>
+</div>
+</main>
