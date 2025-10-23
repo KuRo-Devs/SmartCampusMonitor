@@ -19,6 +19,8 @@ REPORTS_DIR = os.path.join(BASE_DIR, "data", )
 
 # Static folders
 app.mount("/static", StaticFiles(directory="static"), name="static")
+# Serve HTML templates
+templates = Jinja2Templates(directory="templates")
 # --- FIX ---
 app.mount("/data", StaticFiles(directory=os.path.join(BASE_DIR, "app", "data")), name="data")
 

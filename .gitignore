@@ -1,5 +1,17 @@
-.venv/
+# Python
 __pycache__/
-data/
+*.pyc
+*.pyo
+*.pyd
 *.log
-*.csv
+*.sqlite3
+
+# Virtual environments
+.venv/
+env/
+venv/
+ENV/
+
+# VSCode / PyCharm
+.vscode/
+.idea/

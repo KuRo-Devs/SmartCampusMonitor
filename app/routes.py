@@ -7,7 +7,7 @@ from app.logger import LOG_FILE
 # We no longer need get_active_alerts from report_generator for this
 # from app.report_generator import get_active_alerts
 from app.config import CONFIG
-
+from app.detector import predict_scene
 from datetime import datetime, timedelta, date
 from apscheduler.schedulers.background import BackgroundScheduler
 import os
@@ -250,3 +250,4 @@ async def get_daily_alerts():
         raise HTTPException(status_code=500, detail=f"Could not read log file: {e}")
 
     return {"alerts": daily_alert_count}
+

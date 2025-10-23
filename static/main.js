@@ -2,6 +2,26 @@
 // HAMBURGER MENU TOGGLE & LOGS CARD
 // =======================================================
 document.addEventListener("DOMContentLoaded", () => {
+
+  // --- NEW: Auto-start webcam ---
+  const videoElement = document.getElementById('webcam-video');
+  const loadingText = document.getElementById('camera-loading-text');
+
+  async function startWebcam() {
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+      videoElement.srcObject = stream;
+      loadingText.style.display = 'none'; // Hide the loading text
+    } catch (err) {
+      console.error("Error accessing webcam: ", err);
+      loadingText.textContent = "Camera access denied or unavailable.";
+    }
+  }
+
+  // Start the webcam when the page loads
+  startWebcam();
+
+
   // --- Hamburger Menu ---
   const toggleBtn = document.getElementById("menu-toggle");
   const panel = document.getElementById("dropdown-panel");

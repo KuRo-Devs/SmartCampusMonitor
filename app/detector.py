@@ -8,7 +8,6 @@ import numpy as np
 from ultralytics import YOLO
 from sort import Sort
 from datetime import datetime, date
-from app.logger import log_detection
 from app.logger import log_detection, log_alert
 from app.report_generator import ReportGenerator, trigger_alert
 
@@ -54,7 +53,8 @@ class PersonDetector:
     def __init__(self, model_path="models/yolov8n.pt", conf_threshold=0.5):
         self.model = YOLO(model_path)
         self.conf_threshold = conf_threshold
-        self.tracker = Sort(max_age=30, min_hits=3, iou_threshold=0.3)
+        # --- MODIFICATION: Updated SORT parameters for better stability ---
+        self.tracker = Sort(max_age=50, min_hits=5, iou_threshold=0.2)
         print(f"[INFO] YOLOv8 model loaded from {model_path}")
 
         # Virtual line for entry/exit detection
@@ -110,7 +110,6 @@ class PersonDetector:
                     log_detection("OUT", zone=zone_label)
                     direction_label = f"{zone_label}: Walking OUT"
                     self.track_label_timer[obj_id] = self.label_display_frames
-                # --- MODIFICATION START ---
                 # Near line → show walking label based on DIRECTION of travel
                 elif abs(cy - self.line_y) <= self.line_proximity:
                     dy = cy - prev_y
@@ -120,7 +119,6 @@ class PersonDetector:
                         else:  # Moving upwards
                             direction_label = f"{zone_label}: Walking OUT"
                         self.track_label_timer[obj_id] = self.label_display_frames
-                # --- MODIFICATION END ---
                 # Maintain label if timer > 0
                 elif obj_id in self.track_label_timer and self.track_label_timer[obj_id] > 0:
                     direction_label = self.track_direction.get(obj_id, "")
@@ -184,7 +182,7 @@ class PersonDetector:
 # ======================================================
 # STREAMING FUNCTION
 # ======================================================
-def generate_frames(source=0):
+def generate_frames(source="static/test_video.mp4"):  # --- MODIFICATION: Default to a video file
     """实时视频流 + 自动场景识别 + 警报 + 每日报告"""
     detector = PersonDetector(model_path="models/yolov8n.pt")
     scene_recognizer = SceneRecognizer("models/scene_classifier.pt")
@@ -192,10 +190,11 @@ def generate_frames(source=0):
 
     cap = cv2.VideoCapture(source)
     if not cap.isOpened():
-        print(f"[WARN] Camera source {source} not available.")
+        print(f"[WARN] Video source {source} not available.")
+        # Create a blank frame if the video fails to load
         blank_frame = np.zeros((480, 640, 3), dtype=np.uint8)
-        cv2.putText(blank_frame, "N/A", (270, 250),
-                    cv2.FONT_HERSHEY_SIMPLEX, 2, (255, 255, 255), 3)
+        cv2.putText(blank_frame, f"Video '{source}' not found.", (50, 250),
+                    cv2.FONT_HERSHEY_SIMPLEX, 1, (0, 0, 255), 2)
         while True:
             _, buffer = cv2.imencode(".jpg", blank_frame)
             yield (b"--frame\r\nContent-Type: image/jpeg\r\n\r\n" +
@@ -213,8 +212,13 @@ def generate_frames(source=0):
 
     while True:
         ret, frame = cap.read()
+
+        # --- MODIFICATION START ---
+        # If the video ends, reset it to the beginning to loop it
         if not ret:
-            break
+            cap.set(cv2.CAP_PROP_POS_FRAMES, 0)
+            continue
+        # --- MODIFICATION END ---
 
         frame_count += 1
 

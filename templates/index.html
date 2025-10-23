@@ -5,7 +5,7 @@
     <title>Smart Campus Monitor</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link rel="stylesheet" href="/static/styles.css" />
-    <script defer src="static/main.js"></script>
+    <script defer src="/static/main.js"></script>
 </head>
 <script>
 document.addEventListener("DOMContentLoaded", () => {
@@ -45,11 +45,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
     <!-- Main Content -->
 <main class="main-grid-container">
-    <!-- Row 1: Camera 1 and Logs Card -->
+    <!-- Row 1: Camera 1 (User's Webcam) -->
     <div class="camera-card">
         <h2><i class="fas fa-video"></i> Main Gate</h2>
         <div class="camera-wrapper">
-            <img src="/video_feed/0">
+            <!-- MODIFICATION: Replace img with video for user's webcam -->
+            <video id="webcam-video" autoplay playsinline muted style="width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 10px;"></video>
+            <p id="camera-loading-text" style="color: white; text-align: center; margin-top: 20px;">Requesting camera access...</p>
         </div>
     </div>
 
@@ -64,10 +66,11 @@ document.addEventListener("DOMContentLoaded", () => {
     </div>
     </div>
 
-    <!-- Row 2: Camera 2 and Alerts Card -->
+    <!-- Row 2: Camera 2 (Backend Feed - UNCHANGED) -->
     <div class="camera-card">
         <h2><i class="fas fa-video"></i> Back Entrance</h2>
         <div class="camera-wrapper">
+            <!-- UNCHANGED: This still uses the backend video feed -->
             <img src="/video_feed/1">
         </div>
     </div>
